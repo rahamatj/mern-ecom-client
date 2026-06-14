@@ -1,4 +1,3 @@
-import React from 'react'
 
 const Footer = () => {
     return (
@@ -71,8 +70,7 @@ const Footer = () => {
                     </div>
 
                     <p className="stext-107 cl6">
-                        © {new Date().getFullYear()} All rights reserved | Made with <i className="fa fa-heart-o"></i> by
-                        <a href="https://colorlib.com/" target="_blank" rel="noopener noreferrer"> Colorlib</a>
+                        © {new Date().getFullYear()} All rights reserved | Rahmat Jahan
                     </p>
                 </div>
             </div>
