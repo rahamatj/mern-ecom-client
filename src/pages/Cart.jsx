@@ -1,13 +1,25 @@
 import { useCartStore } from "@/store/useCartStore.js";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 const Cart = () => {
+    const navigate = useNavigate();
 
     const cart = useCartStore(state => state.cart);
     const handleProductDecrement = useCartStore(state => state.handleProductDecrement);
     const handleProductIncrement = useCartStore(state => state.handleProductIncrement);
     const totalPriceOfProduct = useCartStore(state => state.totalPriceOfProduct);
     const removeFromCart = useCartStore(state => state.removeFromCart);
+
+    const API_URL = import.meta.env.VITE_API_URL;
+
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [country, setCountry] = useState("");
+    const [city, setCity] = useState("");
+    const [zipCode, setZipCode] = useState("");
+    const [address, setAddress] = useState("");
+    const [total, setTotal] = useState(0);
 
     const calculateSubtotal = () => {
         let subtotal = 0;
@@ -16,9 +28,35 @@ const Cart = () => {
         });
 
         subtotal = parseFloat(subtotal);
-        subtotal = Math.round(subtotal * 100) / 100;
+        subtotal = Math.round(subtotal * 100) / 100
+        subtotal = (+subtotal).toFixed(2);
 
-        return (+subtotal).toFixed(2);
+        return subtotal;
+    };
+
+    const goToCheckout = async (e) => {
+        e.preventDefault();
+
+        await fetch(`${API_URL}/api/checkout`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                user: {
+                    name: name,
+                    email: email,
+                    country: country,
+                    city: city,
+                    zipCode: zipCode,
+                    address: address,
+                    cart: cart,
+                    total: total
+                },
+            }),
+        });
+
+        navigate("/checkout");
     };
 
     return (
@@ -70,7 +108,7 @@ const Cart = () => {
                                                         </td>
                                                         <td className="column-5">$ {totalPriceOfProduct(product._id)}</td>
                                                         <td className="column-6 p-r-50">
-                                                            <button onClick={() => removeFromCart(product._id)}>
+                                                            <button onClick={() => removeFromCart(index)}>
                                                                 Remove
                                                             </button>
                                                         </td>
@@ -111,34 +149,39 @@ const Cart = () => {
                                     </div>
 
                                     <div className="size-209 p-r-18 p-r-0-sm w-full-ssm">
-                                        <p className="stext-111 cl6 p-t-2">
-                                            There are no shipping methods available. Please double check your address,
-                                            or contact us if you need any help.
-                                        </p>
 
                                         <div className="p-t-15">
-                                            <span className="stext-112 cl8">
-                                                Calculate Shipping
-                                            </span>
+                                            <div className="rs1-select2 rs2-select2 bor8 bg0 m-b-12 m-t-9">
+                                                <input className="stext-111 cl8 plh3 size-111 p-lr-15" type="text"
+                                                    name="name" value={name} onChange={e => setName(e.target.value)} placeholder="Name" />
+                                            </div>
 
                                             <div className="rs1-select2 rs2-select2 bor8 bg0 m-b-12 m-t-9">
-                                                <select className="js-select2" name="time">
-                                                    <option>Select a country...</option>
-                                                    <option>USA</option>
-                                                    <option>UK</option>
-                                                </select>
-                                                <div className="dropDownSelect2"></div>
+                                                <input className="stext-111 cl8 plh3 size-111 p-lr-15" type="email"
+                                                    name="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} />
+                                            </div>
+
+                                            <div className="rs1-select2 rs2-select2 bor8 bg0 m-b-12 m-t-9">
+                                                <input className="stext-111 cl8 plh3 size-111 p-lr-15" type="text"
+                                                    name="country" placeholder="Country" value={country} onChange={e => setCountry(e.target.value)} />
                                             </div>
 
                                             <div className="bor8 bg0 m-b-12">
                                                 <input className="stext-111 cl8 plh3 size-111 p-lr-15" type="text"
-                                                    name="state" placeholder="State /  country" />
+                                                    name="state" placeholder="City" value={city} onChange={e => setCity(e.target.value)} />
+                                            </div>
+
+                                            <div className="bor8 bg0 m-b-12">
+                                                <input className="stext-111 cl8 plh3 size-111 p-lr-15" type="text"
+                                                    name="address" placeholder="Address" value={address} onChange={e => setAddress(e.target.value)} />
                                             </div>
 
                                             <div className="bor8 bg0 m-b-22">
                                                 <input className="stext-111 cl8 plh3 size-111 p-lr-15" type="text"
-                                                    name="postcode" placeholder="Postcode / Zip" />
+                                                    name="postcode" placeholder="Postcode / Zip" value={zipCode} onChange={e => setZipCode(e.target.value)} />
                                             </div>
+
+                                            <input type="hidden" name="total" value={calculateSubtotal()} onChange={e => setTotal(e.target.value)} />
 
                                         </div>
                                     </div>
@@ -160,14 +203,14 @@ const Cart = () => {
 
                                 <Link
                                     className="flex-c-m stext-101 cl0 size-116 bg3 bor14 hov-btn3 p-lr-15 trans-04 pointer"
-                                    to="/checkout">
+                                    to="/checkout" onClick={() => handleCheckout(e)}>
                                     Proceed to Checkout
                                 </Link>
                             </div>
                         </div>
                     </div>
                 </div>
-            </form>
+            </form >
         </>
     )
 }

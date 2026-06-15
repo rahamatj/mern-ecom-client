@@ -1,6 +1,10 @@
+import { useCartStore } from "@/store/useCartStore.js";
 import { Link } from "react-router-dom";
 
 const Checkout = () => {
+    const cart = useCartStore(state => state.cart);
+    const API_URL = import.meta.env.VITE_API_URL;
+
     return (
         <div className="container" style={{ marginTop: "100px", marginBottom: "100px", textAlign: "center" }}>
             <div class="alert alert-success" role="alert">
