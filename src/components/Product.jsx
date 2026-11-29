@@ -1,4 +1,5 @@
 import { useCartStore } from "@/store/useCartStore";
+import { getProductImage } from "@/utils/productImages";
 import React, { useEffect, useState } from 'react';
 
 const sizes = [
@@ -112,12 +113,18 @@ const Product = ({ id }) => {
                                         <div className="wrap-slick3-arrows flex-sb-m flex-w"></div>
 
                                         <div className="slick3 gallery-lb">
-                                            <div className="item-slick3" data-thumb={product.image}>
+                                            <div
+                                                className="item-slick3"
+                                                data-thumb={getProductImage(product.image)}
+                                            >
                                                 <div className="wrap-pic-w pos-relative">
-                                                    <img src={product.image} alt="IMG-PRODUCT" />
+                                                    <img
+                                                        src={getProductImage(product.image)}
+                                                        alt={product.name || "IMG-PRODUCT"}
+                                                    />
 
                                                     <a className="flex-c-m size-108 how-pos1 bor0 fs-16 cl10 bg0 hov-btn3 trans-04"
-                                                        href={product.image}>
+                                                        href={getProductImage(product.image)}>
                                                         <i className="fa fa-expand"></i>
                                                     </a>
                                                 </div>
