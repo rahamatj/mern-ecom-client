@@ -14,7 +14,7 @@ const ProductOverview = () => {
   const [page, setPage] = React.useState(1);
   const [limit, setLimit] = React.useState(16);
 
-  const API_URL = import.meta.env.VITE_API_URL || "https://mern-ecom-server-r3w1.onrender.com/";
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3001"
 
   async function fetchProducts(initial = true) {
     try {
