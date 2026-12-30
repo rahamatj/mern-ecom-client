@@ -14,16 +14,17 @@ const ProductOverview = () => {
   const [page, setPage] = React.useState(1);
   const [limit, setLimit] = React.useState(16);
 
-  const API_URL = import.meta.env.VITE_API_URL || "https://mern-ecom-client-6qh7.onrender.com"
+  const API_URL = import.meta.env.VITE_API_URL || "https://mern-ecom-server-r3w1.onrender.com"
 
   async function fetchProducts(initial = true) {
     try {
       const response = await fetch(
         `${API_URL}/api/products/paginate?page=${page}&limit=${limit}`,
       );
+      if (!response.ok) {
+        throw new Error(`Failed to load products (HTTP ${response.status})`);
+      }
       const data = await response.json();
-
-      console.log(data)
 
       if (initial) {
         setProducts(data);
