@@ -14,7 +14,7 @@ const ProductOverview = () => {
   const [page, setPage] = React.useState(1);
   const [limit, setLimit] = React.useState(16);
 
-  const API_URL = import.meta.env.VITE_API_URL;
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3001";
 
   async function fetchProducts(initial = true) {
     try {
@@ -22,6 +22,8 @@ const ProductOverview = () => {
         `${API_URL}/api/products/paginate?page=${page}&limit=${limit}`,
       );
       const data = await response.json();
+
+      console.log(data)
 
       if (initial) {
         setProducts(data);
